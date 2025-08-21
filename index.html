@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Chronospatial Permutation Engine</title>
+    <style>
+        /* --- Basic Setup & Modern Font --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        :root {
+            --primary-glow: rgba(0, 212, 255, 0.7);
+            --secondary-glow: rgba(142, 58, 249, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e, #00d4ff);
+            background-size: 400% 400%;
+            animation: gradientAnimation 15s ease infinite;
+        }
+
+        /* --- Amazing Gradient Animation --- */
+        @keyframes gradientAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- Main Container & Glassmorphism Card --- */
+        .container {
+            max-width: 700px;
+            width: 90%;
+            padding: 40px;
+            background: rgba(20, 20, 40, 0.6);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            text-align: center;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- Typography & Storytelling --- */
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, var(--primary-glow), #fff, var(--secondary-glow));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            font-weight: 300;
+            margin-bottom: 25px;
+            color: #d0d0d0;
+        }
+
+        .story {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #c0c0c0;
+            text-align: left;
+            font-style: italic;
+            border-left: 3px solid var(--primary-glow);
+            padding-left: 15px;
+        }
+
+        /* --- The Crazy Form --- */
+        #sorterForm {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        label {
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-align: left;
+        }
+
+        #numberInput {
+            width: 100%;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            color: #f0f0f0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            resize: vertical;
+            min-height: 80px;
+            transition: all 0.3s ease;
+        }
+
+        #numberInput:focus {
+            outline: none;
+            border-color: var(--primary-glow);
+            box-shadow: 0 0 15px var(--primary-glow);
+        }
+
+        .submit-btn {
+            padding: 15px 20px;
+            border: none;
+            border-radius: 10px;
+            background: linear-gradient(90deg, #8E2DE2, #4A00E0);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 20px var(--secondary-glow), 0 0 30px var(--primary-glow);
+        }
+
+        /* --- Result Display --- */
+        #result-container {
+            margin-top: 30px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            text-align: left;
+        }
+
+        #result-container.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #result-container h3 {
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        #output {
+            padding: 20px;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.1rem;
+            word-wrap: break-word;
+            min-height: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .explanation {
+            margin-top: 15px;
+            font-size: 0.85rem;
+            color: #a0a0a0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="title">The Chronospatial Permutation Engine</h1>
+    <h2 class="subtitle">Sorting reality, one number at a time.</h2>
+
+    <p class="story">
+        <strong>A Breakthrough Discovery:</strong> While analyzing quantum foam fluctuations in the Cosmic Microwave Background, our team discovered an anomaly—a hidden mathematical constant that appears to govern the probabilistic ordering of nascent universes. We've harnessed this principle to create a revolutionary sorting algorithm. It doesn't just sort numbers; it aligns them with their most probable "correct" position in the temporal fabric of the universe at the exact moment of computation. This is not just an algorithm; it's a glimpse into the source code of reality.
+    </p>
+
+    <form id="sorterForm">
+        <label for="numberInput">Enter Your Dataset (comma-separated numbers):</label>
+        <textarea id="numberInput" placeholder="e.g., 42, 8, 100, 15, 23, 4, 16" rows="3"></textarea>
+        <button type="submit" class="submit-btn">Engage Permutation Engine</button>
+    </form>
+
+    <div id="result-container">
+        <h3>Permutation Result:</h3>
+        <div id="output"></div>
+        <p class="explanation">
+            <strong>Note:</strong> The resulting sequence may appear non-sequential to linear-thinking observers. This is expected. The numbers are ordered according to their Chronospatial Valence™, a value unique to this specific moment in spacetime. Running the engine again will yield a different, equally valid, universal alignment.
+        </p>
+    </div>
+</div>
+
+<script>
+    document.getElementById('sorterForm').addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        // --- 1. Get and Parse the Input ---
+        const inputElement = document.getElementById('numberInput');
+        const rawInput = inputElement.value;
+        const numbers = rawInput.split(',')
+            .map(s => s.trim())
+            .filter(s => s !== '')
+            .map(Number)
+            .filter(n => !isNaN(n));
+
+        if (numbers.length === 0) {
+            alert("Please enter some valid, comma-separated numbers.");
+            return;
+        }
+
+        // --- 2. THE CRAZY FORMULA: Chronospatial Valence Calculation ---
+
+        // The newly discovered "Omega-Psi Constant" (ψ), derived from CMB fluctuations.
+        const OMEGA_PSI_CONSTANT = (Math.PI ** Math.E) / (Math.E ** (Math.PI / 2));
+
+        // The "Temporal Flux," a factor derived from the current millisecond of the epoch.
+        // This makes every sort unique to its moment in time. We use sine for a smooth, wave-like influence.
+        const temporalFlux = Math.sin(Date.now() / 1000);
+
+        // The Core Algorithm:
+        // Each number's sorting "weight" is a function of:
+        // - The number itself (n)
+        // - Its initial position in the array (index i)
+        // - The cosmic constant (ψ)
+        // - The current moment in time (temporalFlux)
+        const calculateValence = (n, i) => {
+            // The position's influence is squared to simulate gravitational lensing of data.
+            const positionalGravity = (i + 1) ** 2;
+
+            // The number is modulated by the constant, influenced by its position,
+            // and finally, perturbed by the temporal flux.
+            const valence = ( (n * OMEGA_PSI_CONSTANT) + positionalGravity ) * temporalFlux;
+
+            return valence;
+        };
+
+        // --- 3. Apply the Formula and Sort ---
+        const mappedValues = numbers.map((n, i) => ({
+            original: n,
+            valence: calculateValence(n, i)
+        }));
+
+        // Sort based on the calculated Chronospatial Valence™
+        mappedValues.sort((a, b) => a.valence - b.valence);
+
+        const sortedNumbers = mappedValues.map(item => item.original);
+
+        // --- 4. Display the Result with a flourish ---
+        const outputElement = document.getElementById('output');
+        const resultContainer = document.getElementById('result-container');
+
+        outputElement.textContent = sortedNumbers.join(', ');
+        resultContainer.classList.add('visible');
+    });
+</script>
+
+</body>
+</html>
